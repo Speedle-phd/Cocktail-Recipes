@@ -1,0 +1,38 @@
+# Weekly version updates. Every merged PR is a production deploy, so updates are grouped
+# and nothing merges automatically. New releases wait 7 days (security updates don't).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: "/"
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: "deps" }
+    groups:
+      # react, react-dom and their types must move together, major versions included.
+      react: { patterns: ["react", "react-dom", "@types/react", "@types/react-dom"] }
+      npm-minor-patch: { update-types: [minor, patch] }
+    ignore:
+      # Vite 8 uses rolldown, whose unsigned Windows binary Smart App Control blocks on the
+      # dev PC (npm run build/dev fail). @vitejs/plugin-react 6 requires Vite 8.
+      - { dependency-name: vite, update-types: ["version-update:semver-major"] }
+      - { dependency-name: "@vitejs/plugin-react", update-types: ["version-update:semver-major"] }
+
+  - package-ecosystem: docker # Dockerfile FROM lines (tag + digest)
+    directory: "/"
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: "deps(docker)" }
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: "deps(actions)" }
+    groups:
+      actions: { patterns: ["*"] }
+
+  - package-ecosystem: docker-compose # CI tool images
+    directory: "/.github"
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+    commit-message: { prefix: "deps(tools)" }

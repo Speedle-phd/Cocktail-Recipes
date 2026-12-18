@@ -65,6 +65,9 @@ Client-side routes fall back to `index.html`. The production image contains
 only the static build and web server; source files are not mounted. Stop it
 with `docker compose down`.
 
+Pushes to `main` are tested and deployed automatically by GitHub Actions. See
+[DEPLOY.md](DEPLOY.md) for the pipeline, server setup and rollback.
+
 ## Scripts
 
 - `npm start` or `npm run dev`: start the development server.
