@@ -192,7 +192,7 @@ em { font-weight: 400; }
   .cocktail-card-info h3 { font-size: 21px; }
   .card-tag { font-size: 9px; }
   .recipe-layout { grid-template-columns: 1fr; gap: 35px; }
-  .recipe-image { position: static; }
+  .recipe-image { position: relative; top: 0; }
   .footer-inner { align-items: start; flex-direction: column; gap: 13px; }
 }
 @media (prefers-reduced-motion: reduce) {
